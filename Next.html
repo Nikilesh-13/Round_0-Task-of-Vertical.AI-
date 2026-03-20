@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js-Vertical_AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../Vertical.ai/Next.css">
+    <link rel="shortcut icon" href="../Vertical.ai/theverticalai_logo.jpg" type="image/x-icon">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <script src="../Vertical.ai/Next.js"></script>
+
+  <!-- Header -->
+  <header class="bg-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">📊 Real-Time Analytics Dashboard</h1>
+    <div class="flex gap-4">
+      <button class="bg-blue-500 text-white px-4 py-2 rounded">Refresh</button>
+      <button class="bg-gray-200 px-4 py-2 rounded">Settings</button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow h-screen p-4 hidden md:block">
+      <nav class="space-y-4">
+        <a href="#" class="block text-gray-700 hover:text-blue-500">Dashboard</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-500">Reports</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-500">Analytics</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-500">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="flex-1 p-6 space-y-6">
+
+      <!-- Stats Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-4 rounded-xl shadow">
+          <h2 class="text-gray-500">Active Users</h2>
+          <p class="text-2xl font-bold" id="users">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow">
+          <h2 class="text-gray-500">Transactions</h2>
+          <p class="text-2xl font-bold" id="transactions">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow">
+          <h2 class="text-gray-500">Revenue</h2>
+          <p class="text-2xl font-bold" id="revenue">₹0</p>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Chart 1 -->
+        <div class="bg-white p-4 rounded-xl shadow">
+          <h2 class="mb-2 font-semibold">Live Traffic</h2>
+          <canvas id="trafficChart"></canvas>
+        </div>
+
+        <!-- Chart 2 -->
+        <div class="bg-white p-4 rounded-xl shadow">
+          <h2 class="mb-2 font-semibold">Sales Overview</h2>
+          <canvas id="salesChart"></canvas>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Real-time Simulation Script -->
+  <script>
+    const usersEl = document.getElementById('users');
+    const transactionsEl = document.getElementById('transactions');
+    const revenueEl = document.getElementById('revenue');
+
+    function updateStats() {
+      usersEl.textContent = Math.floor(Math.random() * 1000);
+      transactionsEl.textContent = Math.floor(Math.random() * 500);
+      revenueEl.textContent = '₹' + Math.floor(Math.random() * 10000);
+    }
+
+    setInterval(updateStats, 2000);
+
+    // Traffic Chart
+    const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+    const trafficChart = new Chart(trafficCtx, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [{
+          label: 'Users',
+          data: []
+        }]
+      }
+    });
+
+    // Sales Chart
+    const salesCtx = document.getElementById('salesChart').getContext('2d');
+    const salesChart = new Chart(salesCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Sales',
+          data: [12,19,3,5,2,3,9]
+        }]
+      }
+    });
+
+    // Simulate real-time updates
+    setInterval(() => {
+      const time = new Date().toLocaleTimeString();
+      const value = Math.floor(Math.random() * 100);
+
+      if (trafficChart.data.labels.length > 10) {
+        trafficChart.data.labels.shift();
+        trafficChart.data.datasets[0].data.shift();
+      }
+
+      trafficChart.data.labels.push(time);
+      trafficChart.data.datasets[0].data.push(value);
+      trafficChart.update();
+
+    }, 2000);
+  </script>
+
+</body>
+</html>
